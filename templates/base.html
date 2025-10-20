@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{% block title %}Bobana Admin{% endblock %}</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- DataTables -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
+  <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+<div class="min-h-screen grid grid-cols-[240px_1fr]">
+  <aside class="bg-white border-r">
+    <div class="p-4 font-bold text-lg">🍹 Bobana Admin</div>
+    <nav class="px-2 text-sm space-y-1">
+      <a class="block px-3 py-2 rounded hover:bg-gray-100" href="{% url 'reports:dashboard' %}">Dashboard 4P</a>
+      <div class="px-3 mt-3 text-xs uppercase text-gray-500">Data</div>
+      <a class="block px-3 py-2 hover:bg-gray-100" href="{% url 'catalog:product_list' %}">Product</a>
+      <a class="block px-3 py-2 hover:bg-gray-100" href="{% url 'catalog:price_list' %}">Price/Diskon</a>
+      <a class="block px-3 py-2 hover:bg-gray-100" href="{% url 'distribution:area_list' %}">Place/Area</a>
+      <a class="block px-3 py-2 hover:bg-gray-100" href="{% url 'promotion:promotion_list' %}">Promotion</a>
+      <a class="block px-3 py-2 hover:bg-gray-100" href="{% url 'sales:sale_list' %}">Penjualan</a>
+      <a class="block px-3 py-2 hover:bg-gray-100" href="{% url 'customers:customer_list' %}">Pelanggan</a>
+    </nav>
+  </aside>
+  <main class="p-6">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-semibold">{% block page_title %}{% endblock %}</h1>
+      <div>
+        {% if user.is_authenticated %}
+          <span class="text-sm mr-3">Halo, {{ user.username }}</span>
+          <a class="px-3 py-1.5 rounded bg-gray-200 hover:bg-gray-300" href="{% url 'accounts:logout' %}">Keluar</a>
+        {% else %}
+          <a class="px-3 py-1.5 rounded bg-indigo-600 text-white hover:bg-indigo-700" href="{% url 'accounts:login' %}">Masuk</a>
+        {% endif %}
+      </div>
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

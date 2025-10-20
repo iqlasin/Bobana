@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block page_title %}Tambah Event Promosi{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-xl mx-auto">
+
+    <h2 class="text-lg font-semibold mb-4">Form Event Promosi</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Pilih Promosi Utama -->
+        <label class="block mb-3">
+            <span class="text-sm">Promosi</span>
+            {{ form.promotion }}
+        </label>
+
+        <!-- Tanggal Event -->
+        <label class="block mb-3">
+            <span class="text-sm">Tanggal</span>
+            <input type="date" name="date" class="border rounded px-3 py-2 w-full"
+                   value="{{ form.date.value|date:'Y-m-d' }}">
+        </label>
+
+        <!-- Impressions -->
+        <label class="block mb-3">
+            <span class="text-sm">Impressions (View)</span>
+            {{ form.impressions }}
+        </label>
+
+        <!-- Clicks -->
+        <label class="block mb-3">
+            <span class="text-sm">Clicks</span>
+            {{ form.clicks }}
+        </label>
+
+        <!-- Leads -->
+        <label class="block mb-3">
+            <span class="text-sm">Leads</span>
+            {{ form.leads }}
+        </label>
+
+        <!-- Notes -->
+        <label class="block mb-3">
+            <span class="text-sm">Catatan</span>
+            {{ form.note }}
+        </label>
+
+        <button class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+            Simpan Data Event
+        </button>
+    </form>
+
+</div>
+{% endblock %}

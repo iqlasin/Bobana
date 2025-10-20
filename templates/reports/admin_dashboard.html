@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block page_title %}Menu Utama (Dashboard 4P){% endblock %}
+{% block content %}
+<div class="grid lg:grid-cols-3 gap-6">
+  <div class="bg-white p-5 rounded-xl shadow lg:col-span-2">
+    <h3 class="font-semibold mb-2">Statistik Penjualan (Harian)</h3>
+    <canvas id="chartSales"></canvas>
+  </div>
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h3 class="font-semibold mb-2">Distribusi (Area Share)</h3>
+    <canvas id="chartArea"></canvas>
+  </div>
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h3 class="font-semibold mb-2">Efektivitas Promosi (ROI)</h3>
+    <canvas id="chartPromo"></canvas>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function draw(id, url, type, label){
+  const r = await fetch(url); const j = await r.json();
+  new Chart(document.getElementById(id), { type, data:{ labels:j.labels, datasets:[{label, data:j.data}] } });
+}
+draw('chartSales','{% url "reports:api_sales_by_day" %}','line','Rp');
+draw('chartArea','{% url "reports:api_area_share" %}','bar','Rp');
+draw('chartPromo','{% url "reports:api_promo_roi" %}','bar','ROI');
+</script>
+{% endblock %}

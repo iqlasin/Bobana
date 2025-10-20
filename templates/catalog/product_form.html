@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block page_title %}Tambah / Edit Produk{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-xl mx-auto">
+    <h2 class="text-lg font-semibold mb-4">Form Produk</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label class="block mb-3">
+            <span class="text-sm">SKU</span>
+            {{ form.sku }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Nama Produk</span>
+            {{ form.name }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Varian Rasa</span>
+            {{ form.flavor }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Ukuran</span>
+            {{ form.size }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Harga Dasar</span>
+            {{ form.base_price }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Stok</span>
+            {{ form.stock }}
+        </label>
+
+        <!-- Gambar Produk -->
+        <label class="block mb-3">
+            <span class="text-sm">Gambar Produk</span>
+            {{ form.image }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Aktif?</span>
+            {{ form.is_active }}
+        </label>
+
+        <button class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">Simpan</button>
+    </form>
+</div>
+{% endblock %}

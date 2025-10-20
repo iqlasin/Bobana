@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block page_title %}Tambah / Edit Promosi{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-xl mx-auto">
+
+    <h2 class="text-lg font-semibold mb-4">Form Promosi</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label class="block mb-3">
+            <span class="text-sm">Nama Promosi</span>
+            {{ form.name }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Channel</span>
+            {{ form.channel }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Budget</span>
+            {{ form.budget }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Mulai</span>
+            <input type="date" name="start_date" class="border rounded px-3 py-2 w-full"
+                   value="{{ form.start_date.value|date:'Y-m-d' }}">
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Selesai</span>
+            <input type="date" name="end_date" class="border rounded px-3 py-2 w-full"
+                   value="{{ form.end_date.value|date:'Y-m-d' }}">
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Deskripsi</span>
+            {{ form.description }}
+        </label>
+
+        <label class="inline-flex items-center mb-3">
+            {{ form.active }}
+            <span class="ml-2">Aktif</span>
+        </label>
+
+        <button class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+            Simpan
+        </button>
+    </form>
+
+</div>
+{% endblock %}

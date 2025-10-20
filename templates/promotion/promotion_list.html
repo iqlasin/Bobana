@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block page_title %}Data Promosi{% endblock %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+    <a href="{% url 'promotion:promotion_create' %}" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+        + Tambah Promosi
+    </a>
+    <a href="{% url 'promotion:event_list' %}" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300">
+        🎯 Event Promo
+    </a>
+</div>
+
+<div class="bg-white p-4 rounded shadow">
+    {% if items %}
+    <table class="min-w-full border">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="py-2 px-3 border">Nama</th>
+                <th class="py-2 px-3 border">Channel</th>
+                <th class="py-2 px-3 border">Budget</th>
+                <th class="py-2 px-3 border">Mulai</th>
+                <th class="py-2 px-3 border">Selesai</th>
+                <th class="py-2 px-3 border">Aktif</th>
+                {% if user.groups.all.0.name == 'Admin' %}
+                <th class="py-2 px-3 border">Aksi</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for x in items %}
+            <tr>
+                <td class="py-2 px-3 border">{{ x.name }}</td>
+                <td class="py-2 px-3 border">{{ x.get_channel_display }}</td>
+                <td class="py-2 px-3 border">Rp {{ x.budget|floatformat:0 }}</td>
+                <td class="py-2 px-3 border">{{ x.start_date }}</td>
+                <td class="py-2 px-3 border">{{ x.end_date }}</td>
+                <td class="py-2 px-3 border">{{ x.active|yesno:"Ya,Tidak" }}</td>
+                {% if user.groups.all.0.name == 'Admin' %}
+                <td class="py-2 px-3 border">
+                    <a href="{% url 'promotion:promotion_delete' x.pk %}" class="text-red-600 hover:underline" onclick="return confirm('Hapus?')">
+                        Hapus
+                    </a>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-center text-gray-500 py-4">Belum ada data promosi.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

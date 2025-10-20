@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block page_title %}Kirim Feedback{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-xl mx-auto">
+    <h2 class="text-lg font-semibold mb-4">Feedback untuk Bobana</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label class="block mb-3">
+            <span class="text-sm">Rating (1 - 5)</span>
+            {{ form.rating }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Keluhan / Komentar</span>
+            {{ form.complaint }}
+        </label>
+
+        <label class="block mb-3">
+            <span class="text-sm">Saran / Masukan</span>
+            {{ form.suggestion }}
+        </label>
+
+        <button class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+            Kirim Feedback
+        </button>
+    </form>
+</div>
+{% endblock %}

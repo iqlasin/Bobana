@@ -1,0 +1,12 @@
+<div class="bg-white p-5 rounded-xl shadow">
+  <div class="mb-4">
+    {% block table_actions %}{% endblock %}
+  </div>
+  <table id="tbl" class="display w-full text-sm">
+    <thead>{% block thead %}{% endblock %}</thead>
+    <tbody>{% block tbody %}{% endblock %}</tbody>
+  </table>
+</div>
+{% block table_script %}
+<script> new DataTable('#tbl'); </script>
+{% endblock %}

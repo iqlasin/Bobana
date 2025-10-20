@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bobana - Minuman Boba Lokal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+        <h1 class="text-2xl font-bold text-pink-600">🧋 Bobana</h1>
+        <div>
+            <a href="/" class="mx-2 text-gray-700 hover:text-pink-600">Home</a>
+            <a href="#produk" class="mx-2 text-gray-700 hover:text-pink-600">Produk</a>
+            <a href="#tentang" class="mx-2 text-gray-700 hover:text-pink-600">Tentang</a>
+            <a href="{% url 'accounts:login' %}" class="ml-4 bg-pink-600 text-white px-4 py-2 rounded hover:bg-pink-700">
+                Masuk / Daftar
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<div class="text-center py-20 bg-gradient-to-r from-pink-300 to-yellow-200">
+    <h1 class="text-4xl font-extrabold text-gray-800">
+        Maniskan Harimu dengan <span class="text-pink-600">Bobana</span> 🧋
+    </h1>
+    <p class="text-gray-700 mt-3 max-w-2xl mx-auto">
+        Minuman boba lokal dengan rasa premium dan harga bersahabat. Temukan varian favoritmu!
+    </p>
+    <a href="{% url 'accounts:login' %}" class="mt-6 inline-block bg-pink-600 text-white px-8 py-3 rounded-lg hover:bg-pink-700 transition">
+        Mulai Sekarang
+    </a>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="tentang" class="text-center px-10 py-16">
+    <h2 class="text-2xl font-bold text-gray-800 mb-4">Tentang Bobana</h2>
+    <p class="text-gray-600 max-w-3xl mx-auto">
+        Bobana menghadirkan minuman boba dengan cita rasa lokal dan sentuhan modern. 
+        Kami percaya <b>#BahagiaItuManis</b>, dan setiap tegukan boba adalah bentuk kecil dari kebahagiaan itu.
+    </p>
+</section>
+
+<!-- PRODUK SHOWCASE -->
+<section id="produk" class="px-6 pb-16">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4 text-center">List Menu Bobana</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        {% if products %}
+            {% for p in products %}
+            <div class="bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition">
+                {% if p.image %}
+                <img src="{{ p.image.url }}" class="h-48 w-full object-cover rounded-lg mb-3">
+                {% else %}
+                <div class="h-48 w-full bg-gray-200 flex items-center justify-center rounded-lg text-gray-400">
+                    Tidak ada gambar
+                </div>
+                {% endif %}
+                <h3 class="font-bold text-gray-800 text-lg">{{ p.name }}</h3>
+                <p class="text-gray-500 text-sm">{{ p.flavor }}</p>
+                <p class="font-semibold text-pink-600 mt-2">Rp {{ p.base_price }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-gray-500 text-center col-span-3">Belum ada produk yang ditampilkan.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t py-6 text-center text-gray-500">
+    © 2025 Bobana.
+</footer>
+
+</body>
+</html>

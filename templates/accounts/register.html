@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="https://cdn.tailwindcss.com"></script><title>Register</title></head>
+<body class="min-h-screen flex items-center justify-center bg-gray-50">
+<form method="post" class="bg-white p-6 rounded-xl shadow w-96">{% csrf_token %}
+  <h1 class="text-xl font-semibold mb-4">Daftar User</h1>
+  {% for m in messages %}<div class="text-sm text-red-600 mb-2">{{ m }}</div>{% endfor %}
+  <label class="block text-sm mb-2">Username<input name="username" class="mt-1 w-full border rounded px-3 py-2"></label>
+  <label class="block text-sm mb-4">Password<input type="password" name="password" class="mt-1 w-full border rounded px-3 py-2"></label>
+  <label class="block text-sm mb-4">Role
+    <select name="role" class="mt-1 w-full border rounded px-3 py-2">
+      <option>User</option>
+      <option>Admin</option>
+    </select>
+  </label>
+  <button class="w-full bg-indigo-600 text-white rounded py-2 hover:bg-indigo-700">Buat</button>
+  <a href="{% url 'accounts:login' %}" class="block text-center text-sm text-gray-600 mt-3 hover:underline">Kembali ke Login</a>
+</form>
+</body></html>

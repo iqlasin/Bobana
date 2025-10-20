@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block page_title %}Tambah Harga / Diskon{% endblock %}
+{% block content %}
+
+<div class="bg-white p-6 rounded shadow max-w-xl mx-auto">
+    <h2 class="text-lg font-semibold mb-4">
+        {% if mode %}{{ mode }} Harga / Diskon{% else %}Tambah Harga / Diskon{% endif %}
+    </h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Pilih Produk -->
+        <label class="block mb-3">
+            <span class="text-sm">Produk</span>
+            {{ form.product }}
+        </label>
+
+        <!-- Nama Diskon / Promo -->
+        <label class="block mb-3">
+            <span class="text-sm">Nama Diskon / Promo</span>
+            {{ form.name }}
+        </label>
+
+        <!-- Persen Diskon -->
+        <label class="block mb-3">
+            <span class="text-sm">Persen (%)</span>
+            {{ form.percent }}
+        </label>
+
+        <!-- Tanggal Mulai -->
+        <label class="block mb-3">
+            <span class="text-sm">Mulai Berlaku</span>
+            <input type="date" name="start_date" class="border rounded px-3 py-2 w-full"
+                   value="{{ form.start_date.value|date:'Y-m-d' }}">
+        </label>
+
+        <!-- Tanggal Berakhir -->
+        <label class="block mb-3">
+            <span class="text-sm">Akhir Berlaku</span>
+            <input type="date" name="end_date" class="border rounded px-3 py-2 w-full"
+                   value="{{ form.end_date.value|date:'Y-m-d' }}">
+        </label>
+
+        <!-- Status Aktif -->
+        <label class="inline-flex items-center mb-3">
+            {{ form.active }}
+            <span class="ml-2">Aktif</span>
+        </label>
+
+        <button class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+            Simpan
+        </button>
+    </form>
+</div>
+
+{% endblock %}

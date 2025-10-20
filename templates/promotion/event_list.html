@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block page_title %}Event Promosi{% endblock %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+    <a href="{% url 'promotion:event_create' %}" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+        + Tambah Event Promosi
+    </a>
+    <a href="{% url 'promotion:promotion_list' %}" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300">
+        ← Kembali ke Promosi
+    </a>
+</div>
+
+<div class="bg-white p-4 rounded shadow">
+    {% if items %}
+    <table class="min-w-full border">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="py-2 px-3 border">Promosi</th>
+                <th class="py-2 px-3 border">Tanggal</th>
+                <th class="py-2 px-3 border">Impressions</th>
+                <th class="py-2 px-3 border">Clicks</th>
+                <th class="py-2 px-3 border">Leads</th>
+                <th class="py-2 px-3 border">Catatan</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for x in items %}
+            <tr>
+                <td class="py-2 px-3 border">{{ x.promotion.name }}</td>
+                <td class="py-2 px-3 border">{{ x.date }}</td>
+                <td class="py-2 px-3 border">{{ x.impressions }}</td>
+                <td class="py-2 px-3 border">{{ x.clicks }}</td>
+                <td class="py-2 px-3 border">{{ x.leads }}</td>
+                <td class="py-2 px-3 border">{{ x.note }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-gray-500 text-center py-4">Belum ada event promosi.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

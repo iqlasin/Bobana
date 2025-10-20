@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block page_title %}Feedback Pelanggan{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow">
+    <h2 class="text-lg font-semibold mb-4">Daftar Feedback Pelanggan</h2>
+
+    <table class="min-w-full border">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="py-2 px-3 border">Pelanggan</th>
+                <th class="py-2 px-3 border">Rating</th>
+                <th class="py-2 px-3 border">Keluhan</th>
+                <th class="py-2 px-3 border">Saran</th>
+                <th class="py-2 px-3 border">Tanggal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for x in items %}
+            <tr>
+                <td class="py-2 px-3 border">{{ x.customer.name }}</td>
+                <td class="py-2 px-3 border">{{ x.rating }}</td>
+                <td class="py-2 px-3 border">{{ x.complaint|default:"-" }}</td>
+                <td class="py-2 px-3 border">{{ x.suggestion|default:"-" }}</td>
+                <td class="py-2 px-3 border">{{ x.date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

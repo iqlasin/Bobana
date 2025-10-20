@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block page_title %}Input Penjualan{% endblock %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow max-w-xl mx-auto">
+    <h2 class="text-lg font-semibold mb-4">Input Data Penjualan</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Tanggal -->
+        <label class="block mb-3">
+            <span class="text-sm">Tanggal</span>
+            <input type="date" name="date" class="border rounded px-3 py-2 w-full"
+                   value="{{ form.date.value|date:'Y-m-d' }}">
+        </label>
+
+        <!-- Produk -->
+        <label class="block mb-3">
+            <span class="text-sm">Produk</span>
+            {{ form.product }}
+        </label>
+
+        <!-- Qty -->
+        <label class="block mb-3">
+            <span class="text-sm">Jumlah (Qty)</span>
+            {{ form.qty }}
+        </label>
+
+        <!-- Unit Price -->
+        <label class="block mb-3">
+            <span class="text-sm">Harga Satuan</span>
+            {{ form.unit_price }}
+        </label>
+
+        <!-- Area -->
+        <label class="block mb-3">
+            <span class="text-sm">Area</span>
+            {{ form.area }}
+        </label>
+
+        <!-- Reseller -->
+        <label class="block mb-3">
+            <span class="text-sm">Reseller</span>
+            {{ form.reseller }}
+        </label>
+
+        <!-- Promotion -->
+        <label class="block mb-3">
+            <span class="text-sm">Promosi</span>
+            {{ form.promotion }}
+        </label>
+
+        <!-- Note -->
+        <label class="block mb-3">
+            <span class="text-sm">Catatan</span>
+            {{ form.note }}
+        </label>
+
+        <button class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+            Simpan Penjualan
+        </button>
+    </form>
+</div>
+{% endblock %}
